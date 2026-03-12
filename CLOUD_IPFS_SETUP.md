@@ -130,11 +130,11 @@ npm start
 curl -X POST http://localhost:4000/events \
   -H "Content-Type: application/json" \
   -d '{
-    "eventType": "transaction",
+    "eventType": "document",
     "metadata": {
-      "beneficiaryId": "BEN123",
-      "shopId": "SHOP01",
-      "quantity": 5
+      "documentType": "contract",
+      "title": "Service Agreement",
+      "description": "Legal service agreement document"
     }
   }'
 ```

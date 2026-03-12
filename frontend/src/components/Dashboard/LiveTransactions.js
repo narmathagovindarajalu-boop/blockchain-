@@ -23,7 +23,7 @@ const LiveTransactions = () => {
 
     return (
         <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg border border-gray-100 dark:border-slate-700">
-            <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-white">Live PDS Transactions</h2>
+            <h2 className="text-2xl font-bold mb-4 text-gray-800 dark:text-white">Live Document Events</h2>
             <div className="overflow-x-auto">
                 <table className="min-w-full table-auto">
                     <thead>

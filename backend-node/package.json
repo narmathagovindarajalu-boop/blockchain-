@@ -1,7 +1,7 @@
 {
-    "name": "pds-backend-node",
+    "name": "backend-node",
     "version": "1.0.0",
-    "description": "Backend for AI-Enabled PDS",
+    "description": "Backend for Document Storage System",
     "main": "index.js",
     "scripts": {
         "start": "node index.js",

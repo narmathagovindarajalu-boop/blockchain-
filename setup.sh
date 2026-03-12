@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-echo "🤖 PDS System Setup Initiated..."
+echo "🤖 Document Storage System Setup Initiated..."
 
 # 1. Start Ganache
 echo "Starting Local Blockchain (Ganache)..."
@@ -42,7 +42,6 @@ docker-compose up -d --build
 
 echo "🎉 System Deployed Successfully!"
 echo "------------------------------------------------"
-echo "👉 Dashboard UI: http://localhost:3000/pds"
+echo "👉 Dashboard UI: http://localhost:3000"
 echo "👉 Backend API:  http://localhost:4000"
-echo "👉 AI Service:   http://localhost:5000"
 echo "------------------------------------------------"

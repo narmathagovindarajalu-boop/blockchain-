@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Copy, CheckCircle, Loader2, AlertCircle, QrCode, ExternalLink } from 'lucide-react';
+import { Clock, Copy, CheckCircle, Loader2, AlertCircle, QrCode, ExternalLink, AlertTriangle, Shield } from 'lucide-react';
 import { eventService } from '../services/api';
 import { useTranslation } from 'react-i18next';
 
@@ -19,7 +19,23 @@ const EventTimeline = () => {
       setLoading(true);
       setError(null);
       const data = await eventService.getAllEvents();
-      const sortedEvents = data.sort((a, b) => {
+      
+      // Fetch AI analysis for each event
+      const eventsWithAI = await Promise.all(
+        data.map(async (event) => {
+          try {
+            const verification = await eventService.verifyHash(event.ipfsHash || event.metadataHash);
+            const ipfsData = verification.content;
+            const aiAnalysis = ipfsData?.data?.aiAnalysis;
+            return { ...event, aiAnalysis };
+          } catch (err) {
+            console.warn(`Failed to fetch AI analysis for event:`, err);
+            return { ...event, aiAnalysis: null };
+          }
+        })
+      );
+
+      const sortedEvents = eventsWithAI.sort((a, b) => {
         const timestampA = a.timestamp?.toString() || '0';
         const timestampB = b.timestamp?.toString() || '0';
         return timestampB.localeCompare(timestampA);
@@ -51,6 +67,32 @@ const EventTimeline = () => {
   const formatAddress = (address) => {
     if (!address) return 'N/A';
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
+  };
+
+  const getRiskColor = (riskLevel) => {
+    switch (riskLevel) {
+      case 'LOW':
+        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
+      case 'MEDIUM':
+        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200';
+      case 'HIGH':
+        return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
+      default:
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+    }
+  };
+
+  const getRiskIcon = (riskLevel) => {
+    switch (riskLevel) {
+      case 'LOW':
+        return <CheckCircle className="h-4 w-4" />;
+      case 'MEDIUM':
+        return <AlertTriangle className="h-4 w-4" />;
+      case 'HIGH':
+        return <Shield className="h-4 w-4" />;
+      default:
+        return null;
+    }
   };
 
   if (loading) {
@@ -103,10 +145,18 @@ const EventTimeline = () => {
 
           return (
             <div key={event.index?.toString() || Math.random()} className={`card group hover:scale-105 transition-transform ${isPDSEvent ? 'border-l-4 border-blue-500' : ''}`}>
-              <div className="flex justify-between items-start mb-4">
-                <span className={`px-3 py-1 text-sm font-semibold rounded-full ${isPDSEvent ? 'bg-blue-100 text-blue-800' : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white'}`}>
-                  {event.eventType || 'Unknown'}
-                </span>
+              <div className="flex justify-between items-start mb-4 gap-2">
+                <div className="flex flex-wrap gap-2 flex-1">
+                  <span className={`px-3 py-1 text-sm font-semibold rounded-full ${isPDSEvent ? 'bg-blue-100 text-blue-800' : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white'}`}>
+                    {event.eventType || 'Unknown'}
+                  </span>
+                  {event.aiAnalysis && (
+                    <span className={`px-3 py-1 text-sm font-semibold rounded-full flex items-center space-x-1 ${getRiskColor(event.aiAnalysis.riskLevel)}`}>
+                      {getRiskIcon(event.aiAnalysis.riskLevel)}
+                      <span>{event.aiAnalysis.riskLevel}</span>
+                    </span>
+                  )}
+                </div>
                 <span className="text-xs text-gray-500 font-mono">#{event.index?.toString() || 'N/A'}</span>
               </div>
 

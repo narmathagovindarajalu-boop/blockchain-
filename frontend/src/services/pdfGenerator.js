@@ -9,7 +9,7 @@ export const generateEventRecordedPDF = async (eventData) => {
     // Title
     doc.setFontSize(22);
     doc.setTextColor(40, 40, 40);
-    doc.text("EventChain – Distribution Record Receipt", pageWidth / 2, 20, { align: 'center' });
+    doc.text("EventChain – Event Record Receipt", pageWidth / 2, 20, { align: 'center' });
 
     // Sub-header
     doc.setFontSize(12);
@@ -29,24 +29,8 @@ export const generateEventRecordedPDF = async (eventData) => {
         ["Event ID", eventData.txHash || eventData.transactionHash || "PENDING"],
         ["Timestamp", new Date(eventData.timestamp || Date.now()).toLocaleString()],
         ["Event Type", eventData.eventType || "GENERIC_EVENT"],
+        ["IPFS Hash", eventData.ipfsHash || eventData.metadataHash || "Pending"],
     ];
-
-    // Only add PDS specific fields if it's a PDS event
-    if (eventData.eventType === 'PDS_DISTRIBUTION') {
-        rows.push(["Beneficiary ID", eventData.beneficiaryId ? `***${eventData.beneficiaryId.slice(-4)}` : "N/A"]);
-        rows.push(["Shop ID", eventData.shopId || "N/A"]);
-        rows.push(["Quantity", `${eventData.quantity} (kg/liters)`]);
-        rows.push(["Region", eventData.region || "Unknown"]);
-        rows.push(["AI Fraud Score", eventData.fraudScore !== undefined ? eventData.fraudScore : "N/A"]);
-        rows.push(["Risk Level", eventData.riskLevel || "N/A"]);
-        rows.push(["Status", eventData.riskLevel === 'HIGH' ? "FLAGGED" : "APPROVED"]);
-    } else {
-        // Generic Event Fields
-        // Add file name if available (from metadata mainly, but for receipt we might not have it parsed)
-    }
-
-    // Common Footer Fields
-    rows.push(["IPFS Hash", eventData.ipfsHash || eventData.metadataHash || "Pending"]);
 
     autoTable(doc, {
         startY: startY,
@@ -125,21 +109,14 @@ export const generateVerificationPDF = async (verificationData) => {
 
     const summaryData = [
         ["Event ID", `EVT-${(event.txHash || "").substring(0, 10)}...`],
-        ["Event Type", content.type || "GENERIC"],
+        ["Event Type", content.type || "DOCUMENT"],
         ["Timestamp", new Date(meta.timestamp || Date.now()).toLocaleString()],
-        ["Status", "APPROVED_ON_CHAIN"]
+        ["Status", "APPROVED_ON_CHAIN"],
+        ["File Name", meta.fileName || "N/A"],
+        ["Document Type", meta.documentType || "General"],
+        ["Title", meta.title || "N/A"],
+        ["Description", meta.description || "N/A"]
     ];
-
-    if (content.type === 'PDS_DISTRIBUTION') {
-        summaryData.push(["Beneficiary ID", meta.beneficiaryId || "N/A"]);
-        summaryData.push(["Shop ID", meta.shopId || "N/A"]);
-        summaryData.push(["Commodity", "Rice (PDS)"]);
-        summaryData.push(["Quantity", `${meta.quantity} kg`]);
-        summaryData.push(["AI Fraud Score", ai.fraudScore !== undefined ? ai.fraudScore.toString() : "N/A"]);
-        summaryData.push(["Risk Level", ai.riskLevel || "N/A"]);
-    } else {
-        summaryData.push(["File Name", meta.fileName || "N/A"]);
-    }
 
     autoTable(doc, {
         startY: y,

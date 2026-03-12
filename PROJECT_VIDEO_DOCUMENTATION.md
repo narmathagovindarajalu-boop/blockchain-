@@ -1,38 +1,38 @@
-# EventChain - AI-Enabled PDS Monitoring Platform
+# EventChain - Secure Document Storage Platform
 ## Video Documentation Guide
 
 ---
 
 ## 📋 PROJECT ABSTRACT
 
-**EventChain** is an intelligent, blockchain-powered platform that revolutionizes the **Public Distribution System (PDS)** monitoring through three core pillars:
+**EventChain** is an intelligent, blockchain-powered platform that revolutionizes **secure document storage and verification** through three core pillars:
 
 ### Vision
-To create a transparent, tamper-proof, and AI-powered monitoring system for public distribution that prevents fraud, ensures accountability, and empowers citizens with verification capabilities.
+To create a transparent, tamper-proof system for document storage that ensures authenticity, enables public verification, and provides immutable records through blockchain technology.
 
 ### Key Innovation
-EventChain combines **Blockchain immutability**, **IPFS decentralized storage**, and **AI-powered fraud detection** to create a unified platform where every ration distribution is treated as a verifiable "event" on a public ledger.
+EventChain combines **Blockchain immutability**, **IPFS decentralized storage**, and **QR code verification** to create a unified platform where every document is treated as a verifiable "event" on a public ledger.
 
 ### Problem Statement
-- **Traditional PDS systems** lack transparency and are prone to fraudulent activities
-- No real-time verification mechanism for beneficiaries
-- Difficult to audit and track distribution history
-- Manual fraud detection is time-consuming and error-prone
+- **Traditional document storage** lacks verification and is prone to tampering
+- No real-time verification mechanism for document authenticity
+- Difficult to audit and track document history
+- Manual verification is time-consuming and error-prone
 
 ### Solution
 EventChain provides:
-1. **Immutable Record Keeping** - Every transaction stored permanently on blockchain
-2. **AI-Powered Fraud Detection** - Real-time analysis of distribution patterns
+1. **Immutable Record Keeping** - Every document stored permanently on blockchain
+2. **QR Code Verification** - Real-time verification of document authenticity
 3. **Public Verification** - QR-code based instant verification for citizens
 4. **Authority Dashboard** - Centralized monitoring with fraud alerts
 5. **Decentralized Storage** - Complete transaction data on IPFS
 
 ### Impact
-- ✅ **Transparency**: All transactions publicly verifiable
-- ✅ **Fraud Prevention**: AI flags suspicious patterns before finalization
-- ✅ **Citizen Empowerment**: Anyone can verify distributions via QR codes
+- ✅ **Transparency**: All documents publicly verifiable
+- ✅ **Tamper Prevention**: Blockchain ensures document integrity
+- ✅ **Public Verification**: Anyone can verify documents via QR codes
 - ✅ **Accountability**: Immutable audit trail for all stakeholders
-- ✅ **Efficiency**: Automated monitoring reduces manual oversight
+- ✅ **Efficiency**: Automated verification reduces manual checks
 
 ---
 
@@ -44,7 +44,7 @@ EventChain provides:
 ┌─────────────────────────────────────────────────────────────┐
 │                     FRONTEND LAYER (React)                   │
 │   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐    │
-│   │ PDS Dashboard│  │ Event Timeline│  │  Verification│    │
+│   │   Dashboard  │  │ Event Timeline│  │  Verification│    │
 │   │  & Forms     │  │  & History   │  │  (QR Scan)   │    │
 │   └──────────────┘  └──────────────┘  └──────────────┘    │
 └─────────────────────────────────────────────────────────────┘
@@ -78,7 +78,7 @@ EventChain provides:
 │                    EVENT CREATION FLOW                       │
 └─────────────────────────────────────────────────────────────┘
 
-1. User Input (PDS Authority)
+1. User Input (Document Upload)
    ↓
 2. Frontend Form Validation
    ↓
@@ -201,8 +201,7 @@ EventChain provides:
 | **Ethereum** | - | Public blockchain network |
 
 **Smart Contracts:**
-- `EventChain.sol` - Universal verifiable event ledger
-- `RationDistribution.sol` - PDS-specific logic
+- `EventChain.sol` - Universal verifiable event ledger for document storage
 
 ---
 
@@ -269,8 +268,7 @@ EventChain provides:
   - Hash verification
   - Immutable ledger functions
 - **Key Contracts**:
-  - `EventChain.sol` - Universal event ledger
-  - `RationDistribution.sol` - PDS-specific contract
+  - `EventChain.sol` - Universal event ledger for document storage
 
 #### **4. JavaScript (Node.js Backend)**
 - **Location**: `backend-node/`
@@ -368,23 +366,20 @@ public ResponseEntity<?> createEvent(@RequestBody EventRequest req)
 
 **Data Flow**:
 ```javascript
-// Node.js sends to AI
-const aiResponse = await axios.post('http://localhost:5000/predict-fraud', {
-  beneficiary_id, shop_id, quantity, 
-  time_gap_hours, region_risk
-})
-
-// Python receives and processes
-@app.post("/predict-fraud")
-def predict_fraud(transaction: TransactionRequest):
-    score, risk, reasons = detector.predict(data)
-    return {"fraud_score": score, "risk_level": risk}
+// Node.js processes document upload
+const ipfsResult = await ipfsService.uploadFile(file);
+const blockchainResult = await blockchainService.recordEvent({
+  eventType: 'document',
+  ipfsHash: ipfsResult.hash,
+  metadata: formData
+});
 ```
 
 **Communication Format**: JSON
 
 **Response**:
-- `fraud_score` (0.0 - 1.0)
+- `ipfsHash` - Decentralized storage identifier
+- `txHash` - Blockchain transaction hash
 - `risk_level` ("LOW", "MEDIUM", "HIGH")
 - `reasons` (Array of strings)
 
@@ -523,7 +518,7 @@ db.all(`SELECT * FROM events ORDER BY timestamp DESC`)
 ## 📁 PROJECT STRUCTURE
 
 ```
-EventChain-PDS/
+EventChain-DocumentStorage/
 │
 ├── frontend/                      # React Frontend
 │   ├── src/
@@ -582,8 +577,7 @@ EventChain-PDS/
 │   └── requirements.txt
 │
 ├── contracts/                     # Solidity Smart Contracts
-│   ├── EventChain.sol            # Universal event ledger
-│   └── RationDistribution.sol    # PDS-specific contract
+│   └── EventChain.sol            # Universal event ledger
 │
 ├── scripts/                       # Deployment scripts
 │   ├── deploy-with-hardhat.js
@@ -603,16 +597,14 @@ EventChain-PDS/
 ### 1. **Unified Event Ledger**
 - **Language**: Solidity, Java
 - **Integration**: Java ↔ Ethereum via Web3j
-- **Purpose**: Immutable storage of all PDS transactions
+- **Purpose**: Immutable storage of all document events
 
-### 2. **AI Fraud Detection**
-- **Language**: Python
-- **Integration**: Node.js ↔ Python via HTTP
-- **Algorithm**: Isolation Forest
+### 2. **IPFS Decentralized Storage**
+- **Integration**: Node.js ↔ IPFS via HTTP API
 - **Features**:
-  - Real-time scoring
-  - Pattern recognition
-  - Explainable AI (reason generation)
+  - Content addressing
+  - Decentralized storage
+  - File integrity verification
 
 ### 3. **Decentralized Storage**
 - **Language**: Java, JavaScript

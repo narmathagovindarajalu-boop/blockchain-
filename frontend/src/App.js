@@ -6,7 +6,6 @@ import Home from './pages/Home';
 import AddEvent from './pages/AddEvent';
 import Timeline from './pages/Timeline';
 import VerifyEvent from './pages/VerifyEvent';
-import PDSDashboard from './pages/PDSDashboard';
 
 function App() {
   return (
@@ -17,7 +16,6 @@ function App() {
           <main className="pb-8">
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/pds" element={<PDSDashboard />} />
               <Route path="/add-event" element={<AddEvent />} />
               <Route path="/timeline" element={<Timeline />} />
               <Route path="/verify" element={<VerifyEvent />} />

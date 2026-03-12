@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ShieldCheck, Hash, QrCode, Loader2, CheckCircle, XCircle, AlertCircle, Camera, X, FileText } from 'lucide-react';
+import { ShieldCheck, Hash, QrCode, Loader2, CheckCircle, XCircle, AlertCircle, Camera, X, FileText, AlertTriangle, Shield } from 'lucide-react';
 import { Html5Qrcode } from "html5-qrcode";
 import { eventService } from '../services/api';
 import { generateVerificationPDF } from '../services/pdfGenerator';
@@ -81,6 +81,32 @@ const VerifyEventComponent = () => {
         });
     }
     setScanning(false);
+  };
+
+  const getRiskColor = (riskLevel) => {
+    switch (riskLevel) {
+      case 'LOW':
+        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
+      case 'MEDIUM':
+        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200';
+      case 'HIGH':
+        return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
+      default:
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200';
+    }
+  };
+
+  const getRiskIcon = (riskLevel) => {
+    switch (riskLevel) {
+      case 'LOW':
+        return <CheckCircle className="h-5 w-5" />;
+      case 'MEDIUM':
+        return <AlertTriangle className="h-5 w-5" />;
+      case 'HIGH':
+        return <Shield className="h-5 w-5" />;
+      default:
+        return null;
+    }
   };
 
   const startScanning = () => {
@@ -368,8 +394,77 @@ const VerifyEventComponent = () => {
                   </div>
                 )}
 
+                {/* AI Analysis Display for Documents */}
+                {result.content && result.content.data?.aiAnalysis && (
+                  <div className="border-t pt-4 mt-4">
+                    <h4 className="font-bold text-gray-800 mb-3 flex items-center space-x-2">
+                      <Shield className="h-5 w-5" />
+                      <span>AI Fraud Detection Analysis</span>
+                      <span className={`text-xs font-semibold rounded-full px-3 py-1 flex items-center space-x-1 ${getRiskColor(result.content.data.aiAnalysis.riskLevel)}`}>
+                        {getRiskIcon(result.content.data.aiAnalysis.riskLevel)}
+                        <span>{result.content.data.aiAnalysis.riskLevel}</span>
+                      </span>
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="bg-blue-50 p-4 rounded-lg">
+                        <div className="mb-4">
+                          <span className="text-sm text-gray-600 font-semibold">Fraud Score</span>
+                          <div className="mt-2 flex items-center space-x-3">
+                            <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div
+                                className={`h-full ${
+                                  result.content.data.aiAnalysis.fraudScore < 0.4
+                                    ? 'bg-green-500'
+                                    : result.content.data.aiAnalysis.fraudScore < 0.7
+                                    ? 'bg-yellow-500'
+                                    : 'bg-red-500'
+                                }`}
+                                style={{ width: `${result.content.data.aiAnalysis.fraudScore * 100}%` }}
+                              />
+                            </div>
+                            <span className="font-bold text-lg">
+                              {(result.content.data.aiAnalysis.fraudScore * 100).toFixed(0)}%
+                            </span>
+                          </div>
+                        </div>
+                        <div>
+                          <span className="text-sm text-gray-600 font-semibold">Status</span>
+                          <p className={`mt-1 px-3 py-2 rounded font-semibold ${
+                            result.content.data.aiAnalysis.status === 'SAFE'
+                              ? 'bg-green-100 text-green-800'
+                              : 'bg-red-100 text-red-800'
+                          }`}>
+                            {result.content.data.aiAnalysis.status}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="bg-purple-50 p-4 rounded-lg">
+                        <span className="text-sm text-gray-600 font-semibold block mb-3">Risk Assessment Details</span>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">File Size Risk:</span>
+                            <span className="font-medium">{result.content.data.aiAnalysis.details?.fileSizeRisk || 'N/A'}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">File Type Risk:</span>
+                            <span className="font-medium">{result.content.data.aiAnalysis.details?.fileTypeRisk || 'N/A'}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Filename Risk:</span>
+                            <span className="font-medium">{result.content.data.aiAnalysis.details?.filenameRisk || 'N/A'}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex items-center space-x-2 text-sm text-gray-600">
+                      <span>Analysis Timestamp:</span>
+                      <span className="font-mono text-xs">{new Date(result.content.data.aiAnalysis.analysisTimestamp).toLocaleString()}</span>
+                    </div>
+                  </div>
+                )}
+
                 {/* Generic Content Display if NOT PDS or Fallback */}
-                {result.content && result.content.type !== 'PDS_DISTRIBUTION' && (
+                {result.content && result.content.type !== 'PDS_DISTRIBUTION' && !result.content.data?.aiAnalysis && (
                   <div className="border-t pt-4 mt-4">
                     <h4 className="font-bold text-gray-800 mb-2">Metadata Content</h4>
                     <pre className="bg-gray-100 p-3 rounded text-xs overflow-auto max-h-40">

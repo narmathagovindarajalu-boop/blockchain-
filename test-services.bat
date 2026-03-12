@@ -1,10 +1,10 @@
 @echo off
-REM Test script for PDS Services Integration
-REM Tests AI Service, IPFS (Mock), and Backend connectivity
+REM Test script for Document Storage Services Integration
+REM Tests IPFS, Blockchain, and Backend connectivity
 
 echo.
 echo ========================================
-echo  PDS - Service Health Check
+echo  Document Storage - Service Health Check
 echo ========================================
 echo.
 

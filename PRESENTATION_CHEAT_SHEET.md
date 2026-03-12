@@ -1,8 +1,8 @@
-# EventChain PDS - Video Presentation Cheat Sheet
+# EventChain - Secure Document Storage Presentation Cheat Sheet
 
 ## 🎤 ELEVATOR PITCH (30 seconds)
 
-> "EventChain is an AI-powered blockchain platform that revolutionizes India's Public Distribution System. By combining Ethereum smart contracts, IPFS decentralized storage, and machine learning fraud detection, we've created a transparent, tamper-proof system where every ration distribution is verifiable by citizens through QR codes."
+> "EventChain is a blockchain-based platform that revolutionizes secure document storage and verification. By combining Ethereum smart contracts, IPFS decentralized storage, and QR code verification, we've created a transparent, tamper-proof system where every document is verifiable by anyone, anywhere through blockchain records."
 
 ---
 
@@ -26,11 +26,11 @@
 ## 🎯 CORE VALUE PROPOSITION
 
 ### Problems Solved:
-1. ❌ **Fraud in PDS** → ✅ AI detects patterns in real-time
-2. ❌ **Lack of Transparency** → ✅ Blockchain immutability
-3. ❌ **No Public Verification** → ✅ QR code citizen verification
-4. ❌ **Manual Monitoring** → ✅ Automated authority dashboard
-5. ❌ **Data Tampering** → ✅ Decentralized IPFS storage
+1. ❌ **Document Tampering** → ✅ Blockchain immutability
+2. ❌ **Lack of Transparency** → ✅ Decentralized verification
+3. ❌ **No Public Verification** → ✅ QR code verification
+4. ❌ **Centralized Storage Risks** → ✅ IPFS decentralized storage
+5. ❌ **Manual Verification** → ✅ Automated blockchain verification
 
 ---
 
@@ -91,43 +91,43 @@ Frontend (React)
 
 ## 📱 USER JOURNEY
 
-### 1. Authority Adds Distribution
-**Tech Flow**: React Form → Node.js → Python AI → IPFS → Java → Blockchain
+### 1. User Uploads Document
+**Tech Flow**: React Form → Node.js → IPFS → Blockchain
 
-### 2. AI Analyzes Transaction
-**Tech Flow**: Python FastAPI processes via Isolation Forest → Returns fraud score
+### 2. Store on IPFS
+**Tech Flow**: File upload → IPFS hash generation → Decentralized storage
 
-### 3. Store on Blockchain
-**Tech Flow**: Java Web3j → EventChain.sol smart contract → Ethereum
+### 3. Record on Blockchain
+**Tech Flow**: Node.js ethers.js → EventChain.sol smart contract → Ethereum
 
 ### 4. Generate QR Code
-**Tech Flow**: Java ZXing library → Base64 PNG → Frontend display
+**Tech Flow**: QR code library → Base64 PNG → Frontend display
 
-### 5. Citizen Verifies
-**Tech Flow**: React QR Scanner → Java API → Blockchain query → Verification result
+### 5. Anyone Verifies
+**Tech Flow**: React QR Scanner → API → Blockchain query → Verification result
 
 ---
 
 ## 🎬 VIDEO SCRIPT OUTLINE
 
 ### Opening (30s)
-- Hook: "What if every ration distribution was verifiable by anyone, anywhere?"
-- Problem: PDS fraud and lack of transparency
+- Hook: "What if every document could be verified as authentic by anyone, anywhere?"
+- Problem: Document tampering and lack of verification
 - Solution preview: Show architecture diagram
 
 ### Tech Stack Breakdown (2 min)
 - **Slide 1**: Frontend - React ecosystem
-- **Slide 2**: Dual Backend - Node.js + Java Spring Boot
-- **Slide 3**: AI Service - Python ML model
+- **Slide 2**: Backend - Node.js API server
+- **Slide 3**: Storage - IPFS decentralized storage
 - **Slide 4**: Blockchain - Solidity contracts
 - **Slide 5**: Integration diagram
 
 ### Feature Demo (2 min)
-- Live: Create a distribution event
-- Live: Show fraud detection in action
+- Live: Upload a document
+- Live: Show IPFS storage
 - Live: QR code generation
-- Live: Citizen verification
-- Live: Authority dashboard
+- Live: Public verification
+- Live: Document timeline
 
 ### Architecture Deep Dive (1.5 min)
 - Data flow animation
@@ -245,13 +245,13 @@ Frontend (React)
 
 ## 📊 COMPARISON TABLE (Optional for Video)
 
-| Traditional PDS | EventChain |
-|----------------|------------|
-| Manual verification | AI-powered analysis |
-| Paper records | Blockchain immutability |
-| No citizen access | QR verification |
-| Centralized data | IPFS decentralization |
-| Post-fraud detection | Pre-fraud prevention |
+| Traditional Storage | EventChain |
+|---------------------|------------|
+| Manual verification | QR code verification |
+| Paper/digital records | Blockchain immutability |
+| Limited access | Public verification |
+| Centralized storage | IPFS decentralization |
+| Tamper-prone | Tamper-proof |
 
 ---
 
@@ -293,7 +293,7 @@ Frontend (React)
 
 ## 🚀 CLOSING STATEMENT
 
-> "EventChain demonstrates how thoughtful integration of multiple technologies - blockchain, AI, decentralized storage - can solve real-world problems. It's not just about using cool tech; it's about using the RIGHT tech for each challenge. From React's component model for user interfaces, to Solidity's immutability for trust, to Python's ML ecosystem for intelligence - every technology choice serves a purpose in creating a transparent, fraud-resistant Public Distribution System."
+> "EventChain demonstrates how thoughtful integration of multiple technologies - blockchain, decentralized storage, and QR verification - can solve real-world document security problems. It's not just about using cool tech; it's about using the RIGHT tech for each challenge. From React's component model for user interfaces, to Solidity's immutability for trust, to IPFS's decentralization for storage - every technology choice serves a purpose in creating a transparent, tamper-proof document storage system."
 
 ---
 

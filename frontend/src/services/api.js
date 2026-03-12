@@ -56,28 +56,6 @@ export const eventService = {
       throw error;
     }
   },
-
-  // PDS Distribution
-  distributePDS: async (data) => {
-    try {
-      const response = await api.post('/distribute', data);
-      return response.data;
-    } catch (error) {
-      console.error('Error in PDS distribution:', error);
-      throw error;
-    }
-  },
-
-  // Get PDS Events
-  getPDSEvents: async () => {
-    try {
-      const response = await api.get('/pds-events');
-      return response.data;
-    } catch (error) {
-      console.error('Error fetching PDS events:', error);
-      throw error;
-    }
-  },
 };
 
 export default api;

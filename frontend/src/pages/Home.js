@@ -33,8 +33,8 @@ const Home = () => {
   const steps = [
     {
       number: '1',
-      title: 'Data Input',
-      description: 'Authority inputs PDS distribution details (Beneficiary ID, Shop ID, Quantity) via the secure portal.',
+      title: 'Document Upload',
+      description: 'Users upload documents with metadata (title, type, description) via the secure portal.',
     },
     {
       number: '2',
@@ -64,19 +64,19 @@ const Home = () => {
               <Sparkles className="h-10 w-10 text-white" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 animate-fade-in leading-tight">
-              EventChain: <br />AI-Enabled Intelligent PDS
+              EventChain: <br />Secure Document Storage
             </h1>
             <p className="text-xl md:text-2xl text-blue-100 mb-6 font-light">
-              Unified verifiable ledger for PDS distributions with real-time AI fraud detection.
+              Unified verifiable ledger for document storage with blockchain immutability.
             </p>
             <p className="text-lg text-blue-50 max-w-3xl mx-auto mb-8">
-              Seamlessly integrating blockchain transparency, IPFS decentralized storage, and AI-powered intelligence to ensure fair and verifiable PDS distributions.
+              Seamlessly integrating blockchain transparency and IPFS decentralized storage to ensure secure and verifiable document management.
             </p>
             <Link
               to="/add-event"
               className="inline-flex items-center space-x-2 bg-white text-blue-600 font-semibold py-4 px-8 rounded-lg shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-200"
             >
-              <span>PDS Distribution</span>
+              <span>Upload Document</span>
               <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
@@ -97,15 +97,15 @@ const Home = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl mb-4 group-hover:scale-110 transition-transform">
               <PlusCircle className="h-8 w-8 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">PDS Distribution</h3>
-            <p className="text-gray-600 dark:text-gray-300 text-sm">Digitally record PDS distributions with AI-assisted validation.</p>
+            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Document Upload</h3>
+            <p className="text-gray-600 dark:text-gray-300 text-sm">Securely upload and store documents with metadata on the blockchain.</p>
           </div>
           <div className="card group hover:scale-105 transition-all duration-300 text-center dark:bg-slate-800 dark:border-slate-700">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-xl mb-4 group-hover:scale-110 transition-transform">
               <ShieldCheck className="h-8 w-8 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">AI Fraud Detection</h3>
-            <p className="text-gray-600 dark:text-gray-300 text-sm">Real-time analysis of transaction inputs to flag potential fraud before recording.</p>
+            <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Blockchain Security</h3>
+            <p className="text-gray-600 dark:text-gray-300 text-sm">Immutable storage ensures document integrity and prevents tampering.</p>
           </div>
           <div className="card group hover:scale-105 transition-all duration-300 text-center dark:bg-slate-800 dark:border-slate-700">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl mb-4 group-hover:scale-110 transition-transform">

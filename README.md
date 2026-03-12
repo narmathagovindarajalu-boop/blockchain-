@@ -1,50 +1,47 @@
-# EventChain – AI-Enabled Intelligent PDS Monitoring Platform
+# EventChain – Blockchain-Based Decentralized System for Secure Document Storage and QR Code–Enabled Verification Using IPFS
 
 ## Overview
-**EventChain** is a unified, intelligent platform designed to revolutionize the **Public Distribution System (PDS)**. By integrating **Blockchain transparency**, **IPFS decentralized storage**, and **AI-powered fraud detection**, EventChain creates a tamper-proof, verifiable, and efficient monitoring system for ration distribution.
+**EventChain** is a unified, intelligent platform designed to provide secure document storage with blockchain transparency and IPFS decentralized storage. By integrating **Blockchain technology**, **IPFS storage**, and **QR code verification**, EventChain creates a tamper-proof, verifiable, and efficient system for document management.
 
-This platform unifies the **EventChain Ledger** (for immutable record-keeping) and the **PDS Monitoring System** (for intelligent decision-making) into a single, cohesive product.
+This platform provides an **EventChain Ledger** for immutable record-keeping of documents and events.
 
 ## Key Features
 
 ### 1. Unified Event Ledger
-All PDS transactions are treated as verifiable "events" on a public ledger.
+All documents and events are stored as verifiable entries on a public ledger.
 - **Blockchain**: Uses Ethereum/Solidity (`EventChain.sol`) to store immutable metadata and proof of existence.
-- **IPFS**: Uses InterPlanetary File System to store detailed transaction data (JSON payloads including Beneficiary IDs, Quantities, AI Scores) in a decentralized manner.
+- **IPFS**: Uses InterPlanetary File System to store detailed document data in a decentralized manner.
 
-### 2. AI-Powered Fraud Detection
-Every distribution attempt is analyzed in real-time by an advanced **AI Service**.
-- **Fraud Scoring**: Calculates a fraud score (0-1) based on historical patterns (Region Risk, Shop Frequency, Time Gaps).
-- **Pre-Validation**: Flags high-risk transactions *before* they are finalized on the ledger.
-- **Explainable AI**: Provides reasons for flagging (e.g., "High frequency purchase", "Abnormal quantity").
+### 2. QR Code Verification
+Each stored document generates a QR code for easy verification.
+- **Instant Verification**: Scan QR code to verify document authenticity and integrity.
+- **Blockchain Proof**: QR code contains transaction hash and IPFS hash for verification.
 
 ### 3. Authority Dashboard
- a real-time view of the PDS ecosystem for authorities.
-- **Live Feed**: Streams verified transactions directly from the Blockchain/Backend.
+A real-time view of the document storage ecosystem for authorities.
+- **Live Feed**: Streams verified documents directly from the Blockchain/Backend.
 - **System Health**: Monitors connectivity to IPFS and Blockchain nodes.
-- **Fraud Alerts**: Highlights flagged transactions for immediate review.
+- **Document Tracking**: View all stored documents and their verification status.
 
-### 4. Public Verification
-Empowers citizens and auditors to verify any transaction independently.
-- **QR Codes**: Every transaction generates a unique QR code containing its IPFS hash.
+### 3. Public Verification
+Empowers users to verify any document independently.
+- **QR Codes**: Every document generates a unique QR code containing its IPFS hash.
 - **Cryptographic Proof**: Users can verify that the data on IPFS matches the hash stored immutably on the Blockchain.
 
 ## System Architecture
 
 The system follows a modern pipeline:
-1.  **Input**: PDS Authority enters distribution details via the Web Portal.
-2.  **Intelligence**: Details are sent to the **AI Service** (Python/FastAPI) for scoring.
-3.  **Storage**: Validated payload is uploaded to **IPFS** (Node.js Service).
-4.  **Consensus**: IPFS Hash is recorded on the **Ethereum Blockchain** via `EventChain` smart contract.
-5.  **Visualization**: Frontend dashboard updates live from the unified backend.
+1.  **Input**: User uploads document via the Web Portal.
+2.  **Storage**: Document metadata is uploaded to **IPFS** (Node.js Service).
+3.  **Consensus**: IPFS Hash is recorded on the **Ethereum Blockchain** via `EventChain` smart contract.
+4.  **Visualization**: Frontend dashboard updates with verification QR codes.
 
 ## Technology Stack
 
 -   **Frontend**: React, Tailwind CSS, ethers.js
 -   **Backend**: Node.js, Express
--   **AI Service**: Python, FastAPI, Scikit-learn (Isolation Forest)
 -   **Blockchain**: Solidity, Hardhat, Ethereum (Local/Testnet)
--   **Storage**: IPFS (Local/Public Gateway), SQLite (Local Cache)
+-   **Storage**: IPFS (Local/Public Gateway)
 
 ## Getting Started
 
@@ -89,10 +86,10 @@ npm start
 ## Usage Flow
 
 1.  **Navigate to Home**: See the unified platform overview.
-2.  **Distribute Ration**: Go to "PDS Distribution" (Add Event). Enter Beneficiary ID and Quantity.
-3.  **Check Analysis**: The system will compute a Fraud Score and record the event.
+2.  **Upload Document**: Go to "Add Event" and upload a document with metadata.
+3.  **Record Event**: The system will store the document on IPFS and record the event on blockchain.
 4.  **Verify**: Click the link in the success message or go to "Timeline" -> "Verify" to see the IPFS data and Blockchain proof.
-5.  **Monitor**: Visit "Authority Dashboard" to see live stats.
+5.  **Monitor**: Visit "Authority Dashboard" to see live stats and document tracking.
 
 ## License
 MIT

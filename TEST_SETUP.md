@@ -1,4 +1,4 @@
-# Test/Educational Setup Guide
+ # Test/Educational Setup Guide
 
 This guide helps you set up EventChain for testing and education without using real cryptocurrency.
 

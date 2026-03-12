@@ -1,6 +1,6 @@
 @echo off
 echo ===================================================
-echo   AI-Enabled PDS System - Local Launcher
+echo   Blockchain Document Storage System - Local Launcher
 echo ===================================================
 
 echo 1. Starting Hardhat Local Node...
@@ -20,21 +20,16 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo 3. Starting AI Service...
-start "AI Service" cmd /k "call ai-venv\Scripts\activate && cd ai-service && uvicorn main:app --reload --port 5000"
-
-echo.
-echo 4. Starting Backend API...
+echo 3. Starting Backend API...
 start "Backend API" cmd /k "cd backend-node && npm start"
 
 echo.
-echo 5. Starting Frontend Dashboard...
+echo 4. Starting Frontend Dashboard...
 start "Frontend UI" cmd /k "cd frontend && npm start"
 
 echo ===================================================
 echo   All Systems Go! 🚀
-echo   Dashboard: http://localhost:3000/pds
+echo   Dashboard: http://localhost:3000
 echo   Backend:   http://localhost:4000
-echo   AI:        http://localhost:5000
 echo ===================================================
 pause
